@@ -32,7 +32,7 @@ def find_gaps(times: pd.Series) -> list[tuple]:
 
 def off_grid(times: pd.Series) -> pd.Series:
     """Timestamps that are NOT on a :x0 / :x5 mark (restarts, first start)."""
-    return times[times.dt.minute % 5 != 0 | times.dt.second > 5]
+    return times[(times.dt.minute % 5 != 0) | (times.dt.second > 5)]
 
 
 def rows_per_snapshot(df: pd.DataFrame) -> tuple[int, int]:
